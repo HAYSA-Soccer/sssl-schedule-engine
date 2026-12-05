@@ -169,8 +169,8 @@ def generate_dashboard(
                 "%m/%d/%Y"
             ).date()
 
-            if game_date < today:
-                continue
+           # if game_date < today:
+            #    continue
 
         except Exception:
             pass
