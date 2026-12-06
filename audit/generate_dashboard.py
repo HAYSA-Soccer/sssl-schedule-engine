@@ -126,11 +126,10 @@ def generate_dashboard(
 ):
 
     dashboard_rows = []
-    
+
     today = datetime.now(
         ZoneInfo("America/New_York")
     ).date()
-    
 
     ts_games = []
 
@@ -159,6 +158,39 @@ def generate_dashboard(
         ts_lookup[key] = game
 
     for sssl_game in sssl_games:
+
+        #
+        # Skip postponed/cancelled games
+        #
+        visitor_score = str(
+            sssl_game.get(
+                "visitor_score",
+                ""
+            )
+        ).strip().lower()
+
+        home_score = str(
+            sssl_game.get(
+                "home_score",
+                ""
+            )
+        ).strip().lower()
+
+        if (
+            visitor_score in (
+                "postponed",
+                "cancelled",
+                "canceled"
+            )
+            or
+            home_score in (
+                "postponed",
+                "cancelled",
+                "canceled"
+            )
+        ):
+            continue
+
         try:
 
             game_date = datetime.strptime(
@@ -169,13 +201,12 @@ def generate_dashboard(
                 "%m/%d/%Y"
             ).date()
 
-           # if game_date < today:
-            #    continue
+            # Historical testing mode
+            # if game_date < today:
+            #     continue
 
         except Exception:
             pass
-
-
 
         sssl_team = (
             sssl_game.get(
@@ -379,6 +410,28 @@ def generate_dashboard(
         )
 
         for game in sssl_games
+
+        if str(
+            game.get(
+                "visitor_score",
+                ""
+            )
+        ).strip().lower() not in (
+            "postponed",
+            "cancelled",
+            "canceled"
+        )
+
+        and str(
+            game.get(
+                "home_score",
+                ""
+            )
+        ).strip().lower() not in (
+            "postponed",
+            "cancelled",
+            "canceled"
+        )
 
     }
 
