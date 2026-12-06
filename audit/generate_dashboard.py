@@ -411,28 +411,6 @@ def generate_dashboard(
 
         for game in sssl_games
 
-        if str(
-            game.get(
-                "visitor_score",
-                ""
-            )
-        ).strip().lower() not in (
-            "postponed",
-            "cancelled",
-            "canceled"
-        )
-
-        and str(
-            game.get(
-                "home_score",
-                ""
-            )
-        ).strip().lower() not in (
-            "postponed",
-            "cancelled",
-            "canceled"
-        )
-
     }
 
     for ts_game in ts_games:
